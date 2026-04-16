@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pricing — Apic Sites</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Figtree:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    body { font-family: 'Figtree', sans-serif; }
+    .font-display { font-family: 'Syne', sans-serif; }
+
+    .nav-link { transition: opacity 0.18s ease; }
+    .nav-link:hover  { opacity: 0.45; }
+    .nav-link:active { opacity: 0.3; }
+    .nav-link:focus-visible { opacity: 0.45; outline: 2px solid #0a0a0a; outline-offset: 4px; border-radius: 3px; }
+
+    .btn-primary { transition: transform 0.16s cubic-bezier(.34,1.56,.64,1), opacity 0.16s ease; }
+    .btn-primary:hover  { transform: translateY(-2px); opacity: 0.88; }
+    .btn-primary:active { transform: translateY(0); opacity: 1; }
+    .btn-primary:focus-visible { outline: 2px solid #0a0a0a; outline-offset: 3px; border-radius: 6px; }
+
+    .btn-outline { transition: transform 0.16s cubic-bezier(.34,1.56,.64,1), opacity 0.16s ease; }
+    .btn-outline:hover  { transform: translateY(-2px); opacity: 0.65; }
+    .btn-outline:active { transform: translateY(0); opacity: 1; }
+    .btn-outline:focus-visible { outline: 2px solid #0a0a0a; outline-offset: 3px; border-radius: 6px; }
+
+    .card-lift { transition: transform 0.22s cubic-bezier(.34,1.56,.64,1); }
+    .card-lift:hover { transform: translateY(-3px); }
+
+    .shadow-card { box-shadow: 0 1px 2px rgba(0,0,0,.04), 0 4px 12px rgba(0,0,0,.05); }
+    .shadow-card-dark { box-shadow: 0 2px 4px rgba(0,0,0,.3), 0 8px 24px rgba(0,0,0,.4); }
+
+    @keyframes fade-up {
+      from { opacity: 0; transform: translateY(16px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .reveal    { animation: fade-up 0.6s ease both; }
+    .reveal-d1 { animation-delay: 0.1s; }
+    .reveal-d2 { animation-delay: 0.22s; }
+
+    /* FAQ accordion */
+    details summary { cursor: pointer; list-style: none; }
+    details summary::-webkit-details-marker { display: none; }
+    details[open] .faq-chevron { transform: rotate(180deg); }
+    .faq-chevron { transition: transform 0.2s ease; }
+  </style>
+</head>
+<body class="bg-white text-[#0a0a0a] antialiased">
+
+  <!-- Nav -->
+  <nav class="fixed top-0 left-0 right-0 z-50 bg-white/95 backdrop-blur-md border-b border-[#f0f0f0]">
+    <div class="max-w-6xl mx-auto px-6 h-16 flex items-center gap-8">
+      <a href="index.html" class="flex-shrink-0">
+        <img src="brandlogos/hf_20260413_015007_f66c09c6-4e85-4b57-a95b-ad6fce12036c.png"
+             alt="Apic Sites" class="h-14 w-auto">
+      </a>
+      <div class="flex-1"></div>
+      <div class="hidden md:flex items-center gap-7">
+        <a href="index.html"     class="nav-link text-sm font-medium text-[#525252]">Home</a>
+        <a href="portfolio.html" class="nav-link text-sm font-medium text-[#525252]">Portfolio</a>
+        <a href="pricing.html"   class="nav-link text-sm font-semibold text-[#0a0a0a]">Pricing</a>
+        <a href="contact.html"   class="btn-primary inline-flex items-center bg-[#0a0a0a] text-white text-sm font-semibold px-5 py-2.5 rounded-lg">
+          Contact
+        </a>
+      </div>
+      <button onclick="document.getElementById('mob-menu').classList.toggle('hidden')"
+              class="md:hidden p-2 rounded-lg btn-outline" aria-label="Open menu">
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="#0a0a0a" stroke-width="1.5" stroke-linecap="round">
+          <path d="M3 5h14M3 10h14M3 15h14"/>
+        </svg>
+      </button>
+    </div>
+    <div id="mob-menu" class="hidden md:hidden border-t border-[#f0f0f0] bg-white px-6 py-4 flex flex-col gap-4">
+      <a href="index.html"     class="nav-link text-sm font-medium text-[#525252]">Home</a>
+      <a href="portfolio.html" class="nav-link text-sm font-medium text-[#525252]">Portfolio</a>
+      <a href="pricing.html"   class="nav-link text-sm font-semibold">Pricing</a>
+      <a href="contact.html"   class="btn-primary inline-flex justify-center bg-[#0a0a0a] text-white text-sm font-semibold px-5 py-3 rounded-lg">Contact</a>
+    </div>
+  </nav>
+
+  <!-- Page header -->
+  <div class="pt-16 bg-[#fafafa] border-b border-[#f0f0f0]">
+    <div class="max-w-6xl mx-auto px-6 py-16 md:py-20 text-center">
+      <p class="reveal text-[11px] font-semibold tracking-[.25em] uppercase text-[#a3a3a3] mb-4">Pricing</p>
+      <h1 class="reveal reveal-d1 font-display text-4xl md:text-5xl font-extrabold tracking-[-0.04em] mb-4">
+        Simple, honest pricing.
+      </h1>
+      <p class="reveal reveal-d2 text-[#525252] text-lg leading-[1.75] max-w-md mx-auto">
+        No hidden fees. No surprises. Just straightforward pricing for great work.
+      </p>
+    </div>
+  </div>
+
+  <!-- Pricing cards -->
+  <main class="max-w-6xl mx-auto px-6 py-16 md:py-20">
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-3xl mx-auto">
+
+      <!-- Single page -->
+      <div class="card-lift bg-white rounded-2xl p-9 border border-[#f0f0f0] shadow-card flex flex-col">
+        <div class="mb-8">
+          <p class="text-[11px] font-semibold tracking-[.2em] uppercase text-[#a3a3a3] mb-4">Single Page</p>
+          <div class="flex items-end gap-2 mb-1">
+            <span class="font-display text-6xl font-extrabold tracking-[-0.05em]">$99</span>
+            <span class="text-[#a3a3a3] text-sm mb-2">one-time</span>
+          </div>
+          <p class="text-sm font-medium text-[#525252]">For individuals</p>
+          <p class="text-xs text-[#c4c4c4] mt-1">+ $9.90/mo retainer <span class="text-[#d4d4d4]">(10% of initial cost)</span></p>
+        </div>
+
+        <ul class="space-y-3.5 mb-10 flex-1">
+          <li class="flex items-start gap-3 text-sm text-[#525252]">
+            <svg class="flex-shrink-0 mt-0.5" width="16" height="16" viewBox="0 0 16 16" fill="none">
+              <circle cx="8" cy="8" r="7" stroke="#0a0a0a" stroke-width="1.2"/>
+              <path d="M5 8l2 2 4-4" stroke="#0a0a0a" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            Fully responsive design (mobile, tablet, desktop)
+          </li>
+          <li class="flex items-start gap-3 text-sm text-[#525252]">
+            <svg class="flex-shrink-0 mt-0.5" width="16" height="16" viewBox="0 0 16 16" fill="none">
+              <circle cx="8" cy="8" r="7" stroke="#0a0a0a" stroke-width="1.2"/>
+              <path d="M5 8l2 2 4-4" stroke="#0a0a0a" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            Hosting guidance &amp; setup advice
+          </li>
+          <li class="flex items-start gap-3 text-sm text-[#525252]">
+            <svg class="flex-shrink-0 mt-0.5" width="16" height="16" viewBox="0 0 16 16" fill="none">
+              <circle cx="8" cy="8" r="7" stroke="#0a0a0a" stroke-width="1.2"/>
+              <path d="M5 8l2 2 4-4" stroke="#0a0a0a" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            Custom domain setup
+          </li>
+          <li class="flex items-start gap-3 text-sm text-[#525252]">
+            <svg class="flex-shrink-0 mt-0.5" width="16" height="16" viewBox="0 0 16 16" fill="none">
+              <circle cx="8" cy="8" r="7" stroke="#0a0a0a" stroke-width="1.2"/>
+              <path d="M5 8l2 2 4-4" stroke="#0a0a0a" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            Monthly retainer support &amp; updates
+          </li>
+        </ul>
+
+        <a href="contact.html"
+           class="btn-outline block text-center text-sm font-bold border border-[#0a0a0a] text-[#0a0a0a] py-3.5 rounded-xl">
+          Get Started
+        </a>
+      </div>
+
+      <!-- Multi page -->
+      <div class="card-lift bg-[#0a0a0a] rounded-2xl p-9 shadow-card-dark flex flex-col">
+        <div class="mb-8">
+          <p class="text-[11px] font-semibold tracking-[.2em] uppercase text-[#444] mb-4">Multi-Page</p>
+          <div class="flex items-end gap-2 mb-1">
+            <span class="font-display text-6xl font-extrabold tracking-[-0.05em] text-white">$500</span>
+            <span class="text-[#525252] text-sm mb-2">one-time</span>
+          </div>
+          <p class="text-sm font-medium text-[#525252]">For businesses</p>
+          <p class="text-xs text-[#333] mt-1">+ $50/mo retainer <span class="text-[#2a2a2a]">(10% of initial cost)</span></p>
+        </div>
+
+        <ul class="space-y-3.5 mb-10 flex-1">
+          <li class="flex items-start gap-3 text-sm text-[#777]">
+            <svg class="flex-shrink-0 mt-0.5" width="16" height="16" viewBox="0 0 16 16" fill="none">
+              <circle cx="8" cy="8" r="7" stroke="#555" stroke-width="1.2"/>
+              <path d="M5 8l2 2 4-4" stroke="#888" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            Fully responsive design (mobile, tablet, desktop)
+          </li>
+          <li class="flex items-start gap-3 text-sm text-[#777]">
+            <svg class="flex-shrink-0 mt-0.5" width="16" height="16" viewBox="0 0 16 16" fill="none">
+              <circle cx="8" cy="8" r="7" stroke="#555" stroke-width="1.2"/>
+              <path d="M5 8l2 2 4-4" stroke="#888" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            Hosting guidance &amp; setup advice
+          </li>
+          <li class="flex items-start gap-3 text-sm text-[#777]">
+            <svg class="flex-shrink-0 mt-0.5" width="16" height="16" viewBox="0 0 16 16" fill="none">
+              <circle cx="8" cy="8" r="7" stroke="#555" stroke-width="1.2"/>
+              <path d="M5 8l2 2 4-4" stroke="#888" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            Custom domain setup
+          </li>
+          <li class="flex items-start gap-3 text-sm text-[#777]">
+            <svg class="flex-shrink-0 mt-0.5" width="16" height="16" viewBox="0 0 16 16" fill="none">
+              <circle cx="8" cy="8" r="7" stroke="#555" stroke-width="1.2"/>
+              <path d="M5 8l2 2 4-4" stroke="#888" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            Monthly retainer support &amp; updates
+          </li>
+          <li class="flex items-start gap-3 text-sm text-[#777]">
+            <svg class="flex-shrink-0 mt-0.5" width="16" height="16" viewBox="0 0 16 16" fill="none">
+              <circle cx="8" cy="8" r="7" stroke="#555" stroke-width="1.2"/>
+              <path d="M5 8l2 2 4-4" stroke="#888" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            Multiple pages tailored to your business
+          </li>
+        </ul>
+
+        <a href="contact.html"
+           class="btn-primary block text-center text-sm font-bold bg-white text-[#0a0a0a] py-3.5 rounded-xl">
+          Get Started
+        </a>
+      </div>
+
+    </div>
+
+    <!-- Retainer note -->
+    <p class="text-center text-xs text-[#a3a3a3] mt-8 max-w-md mx-auto leading-[1.7]">
+      The monthly retainer covers ongoing updates, small edits, and technical support to keep your site running smoothly.
+    </p>
+  </main>
+
+  <!-- FAQ -->
+  <section class="bg-[#fafafa] border-y border-[#f0f0f0] py-16 md:py-20">
+    <div class="max-w-2xl mx-auto px-6">
+      <p class="text-[11px] font-semibold tracking-[.22em] uppercase text-[#a3a3a3] mb-10 text-center">FAQ</p>
+
+      <div class="space-y-0 divide-y divide-[#f0f0f0]">
+
+        <details class="group py-5">
+          <summary class="flex items-center justify-between gap-4">
+            <span class="font-semibold text-sm text-[#0a0a0a]">What does the retainer cover?</span>
+            <svg class="faq-chevron flex-shrink-0 text-[#a3a3a3]" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 6l4 4 4-4"/>
+            </svg>
+          </summary>
+          <p class="mt-3 text-sm text-[#525252] leading-[1.75]">
+            The monthly retainer covers small content updates (text, images, links), technical maintenance, bug fixes, and general support. It keeps your site accurate and running smoothly without the hassle of one-off charges.
+          </p>
+        </details>
+
+        <details class="group py-5">
+          <summary class="flex items-center justify-between gap-4">
+            <span class="font-semibold text-sm text-[#0a0a0a]">How long does it take to build my site?</span>
+            <svg class="faq-chevron flex-shrink-0 text-[#a3a3a3]" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 6l4 4 4-4"/>
+            </svg>
+          </summary>
+          <p class="mt-3 text-sm text-[#525252] leading-[1.75]">
+            Most single-page sites are live within 3–5 days after we receive your content. Multi-page business sites typically take 1–2 weeks depending on scope. We'll give you a clear timeline after our initial call.
+          </p>
+        </details>
+
+        <details class="group py-5">
+          <summary class="flex items-center justify-between gap-4">
+            <span class="font-semibold text-sm text-[#0a0a0a]">Do I own my website?</span>
+            <svg class="faq-chevron flex-shrink-0 text-[#a3a3a3]" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 6l4 4 4-4"/>
+            </svg>
+          </summary>
+          <p class="mt-3 text-sm text-[#525252] leading-[1.75]">
+            Yes — 100%. Once the project is complete and paid, you own all the code and assets. We hand over everything. The retainer is optional, but we think you'll find it worthwhile.
+          </p>
+        </details>
+
+        <details class="group py-5">
+          <summary class="flex items-center justify-between gap-4">
+            <span class="font-semibold text-sm text-[#0a0a0a]">What if I need bigger changes later?</span>
+            <svg class="faq-chevron flex-shrink-0 text-[#a3a3a3]" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 6l4 4 4-4"/>
+            </svg>
+          </summary>
+          <p class="mt-3 text-sm text-[#525252] leading-[1.75]">
+            Major redesigns or additional pages beyond the original scope are quoted separately. We'll always give you a clear estimate before starting any extra work — no surprises.
+          </p>
+        </details>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="bg-[#0a0a0a] py-20 md:py-24">
+    <div class="max-w-6xl mx-auto px-6 text-center">
+      <h2 class="font-display text-3xl md:text-4xl font-extrabold text-white tracking-[-0.04em] mb-5">
+        Ready to get your site built?
+      </h2>
+      <p class="text-[#525252] text-base leading-[1.75] mb-10 max-w-sm mx-auto">
+        Drop us a message and we'll get started.
+      </p>
+      <a href="contact.html"
+         class="btn-primary inline-flex items-center bg-white text-[#0a0a0a] text-sm font-bold px-8 py-4 rounded-xl">
+        Get in Touch
+      </a>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-white border-t border-[#f0f0f0] py-10">
+    <div class="max-w-6xl mx-auto px-6 flex flex-col md:flex-row items-center justify-between gap-6">
+      <img src="brandlogos/hf_20260413_015007_f66c09c6-4e85-4b57-a95b-ad6fce12036c.png"
+           alt="Apic Sites" class="h-6 w-auto opacity-35">
+      <div class="flex items-center gap-7">
+        <a href="index.html"     class="nav-link text-xs font-medium text-[#a3a3a3]">Home</a>
+        <a href="portfolio.html" class="nav-link text-xs font-medium text-[#a3a3a3]">Portfolio</a>
+        <a href="pricing.html"   class="nav-link text-xs font-medium text-[#a3a3a3]">Pricing</a>
+        <a href="contact.html"   class="nav-link text-xs font-medium text-[#a3a3a3]">Contact</a>
+      </div>
+      <p class="text-xs text-[#d4d4d4]">© 2026 Apic Sites</p>
+    </div>
+  </footer>
+
+</body>
+</html>
